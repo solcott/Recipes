@@ -38,7 +38,7 @@ class IngredientsFetchHistoryJsonSerializer(@param:StorageJson private val json:
   }
 }
 
-class IngredientsFetchHistoryDataStore(private val storage: Storage<IngredientsFetchHistory>) {
+class IngredientsFetchHistoryDataStore(storage: Storage<IngredientsFetchHistory>) {
   private val dataStore = DataStoreFactory.create(storage = storage)
 
   val history: Flow<IngredientsFetchHistory>
