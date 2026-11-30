@@ -30,7 +30,7 @@ class SuggestionsJsonSerializer(@param:StorageJson private val json: Json) :
   }
 }
 
-class SearchSearchSuggestionsDataStore(private val storage: Storage<SearchHistorySuggestions>) {
+class SearchSearchSuggestionsDataStore(storage: Storage<SearchHistorySuggestions>) {
   private val dataStore = DataStoreFactory.create(storage = storage)
 
   val suggestions: Flow<SearchHistorySuggestions>

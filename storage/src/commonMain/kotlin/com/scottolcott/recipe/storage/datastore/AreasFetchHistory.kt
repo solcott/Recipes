@@ -38,7 +38,7 @@ class AreasFetchHistoryJsonSerializer(@param:StorageJson private val json: Json)
   }
 }
 
-class AreasFetchHistoryDataStore(private val storage: Storage<AreasFetchHistory>) {
+class AreasFetchHistoryDataStore(storage: Storage<AreasFetchHistory>) {
   private val dataStore = DataStoreFactory.create(storage = storage)
 
   val history: Flow<AreasFetchHistory>
