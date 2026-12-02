@@ -1,7 +1,8 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   // Dependency Dashboard issue, monorepo grouping, changelog links. Catalog entries that share a
-  // version.ref (kotlin, circuit, ktor, ...) already update together in one PR.
+  // version.ref (circuit, ktor, ...) update together in one PR, unless a monorepo preset claims
+  // only some of them; see the Kotlin rule below.
   extends: ["config:recommended"],
 
   packageRules: [
@@ -19,6 +20,12 @@
         "!/^org\\.jetbrains\\.compose\\.material3\\.adaptive:/",
       ],
       groupName: "Compose",
+    },
+    {
+      description: "The Kotlin libraries and Gradle plugins share the `kotlin` version.ref, but config:recommended's monorepo preset claims only the libraries (the plugin markers carry no source URL), so every Kotlin release opened two identical PRs, renovate/kotlin and renovate/kotlin-monorepo. Keep them in the one group. kotlinx.* versions separately and doesn't match.",
+      matchManagers: ["gradle"],
+      matchPackageNames: ["/^org\\.jetbrains\\.kotlin[.:]/"],
+      groupName: "kotlin",
     },
   ],
 }
