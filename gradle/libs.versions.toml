@@ -11,7 +11,7 @@ androidCompileSdkMinor = "1"
 androidMinSdk = "28"
 #noinspection UnusedVersionCatalogEntry
 androidTargetSdk = "36"
-androidx-compose = "1.13.0"
+androidx-compose = "1.13.1"
 androidx-compose-material3 = "1.5.0"
 appdirs = "1.5.0"
 circuit = "0.39.0"
