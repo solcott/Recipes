@@ -72,6 +72,7 @@ kotlin {
       dependencies {
         implementation(libs.androidx.activity.compose)
         implementation(libs.circuitx.android)
+        implementation(libs.coil.network.httpengine)
         implementation(libs.metro.android)
       }
     }

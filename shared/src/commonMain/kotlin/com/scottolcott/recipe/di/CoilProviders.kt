@@ -5,8 +5,8 @@ import coil3.PlatformContext
 import coil3.annotation.ExperimentalCoilApi
 import coil3.disk.DiskCache
 import coil3.network.CacheStrategy
+import coil3.network.NetworkClient
 import coil3.network.NetworkFetcher
-import coil3.network.ktor3.asNetworkClient
 import coil3.request.crossfade
 import com.scottolcott.recipe.network.CoilClient
 import dev.zacsweers.metro.AppScope
@@ -23,8 +23,14 @@ object CoilProviders {
   @OptIn(ExperimentalCoilApi::class)
   @SingleIn(AppScope::class)
   @Provides
-  fun provideNetworkFactory(@CoilClient httpClient: HttpClient): NetworkFetcher.Factory {
-    return NetworkFetcher.Factory({ httpClient.asNetworkClient() }, CacheStrategy::DEFAULT)
+  fun provideNetworkFactory(
+    @ApplicationContext platformContext: PlatformContext,
+    @CoilClient httpClient: Lazy<HttpClient>,
+  ): NetworkFetcher.Factory {
+    return NetworkFetcher.Factory(
+      { newNetworkClient(platformContext, httpClient) },
+      CacheStrategy::DEFAULT,
+    )
   }
 
   @OptIn(ExperimentalCoilApi::class)
@@ -44,3 +50,14 @@ object CoilProviders {
 }
 
 expect fun newDiskCache(): DiskCache?
+
+/**
+ * The client Coil fetches images with. Ktor's [httpClient] everywhere except Android, which prefers
+ * the platform `HttpEngine` (HTTP/2 and HTTP/3) where the device has it. [httpClient] is lazy so
+ * Android never builds a Ktor client it won't use.
+ */
+@OptIn(ExperimentalCoilApi::class)
+expect fun newNetworkClient(
+  platformContext: PlatformContext,
+  httpClient: Lazy<HttpClient>,
+): NetworkClient
